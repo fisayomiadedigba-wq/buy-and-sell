@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import queryString from 'query-string';
-import InfiniteScroll from 'react-infinite-scroller';
 import moment from 'moment';
 import io from 'socket.io-client';
 import { isAuthenticated } from '../actions/auth';
@@ -28,12 +27,6 @@ const ChatList = () => {
     photo: '',
   });
   const { name, photo } = userData;
-
-  const [infiniteScroll, setInfiniteScroll] = useState({
-    loading: false,
-    hasMore: true,
-  });
-  const { loading, hasMore } = infiniteScroll;
 
   const { user, token } = isAuthenticated();
 
@@ -267,20 +260,6 @@ const ChatList = () => {
     }
   };
 
-  const handleInfiniteOnLoad = () => {
-    setInfiniteScroll({
-      loading: true,
-    });
-    if (chats.length > 14) {
-      //   message.warning('Infinite List loaded all');
-      setInfiniteScroll({
-        hasMore: false,
-        loading: false,
-      });
-      return;
-    }
-  };
-
   return (
     <div className='row container-fluid mx-auto mt-4 profile-container'>
       <div className='col-md-4 mx-auto mb-5'>
@@ -290,14 +269,7 @@ const ChatList = () => {
           </div>
           {chats.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />}
           <>
-            <div className='card-body demo-infinite-container'>
-              <InfiniteScroll
-                initialLoad={false}
-                pageStart={0}
-                loadMore={handleInfiniteOnLoad}
-                hasMore={!loading && hasMore}
-                useWindow={false}
-              >
+            <div className='card-body demo-infinite-container' style={{ maxHeight: '35rem', overflow: 'auto' }}>
                 {chats.map((chat, i) => {
                   return (
                     <div key={i}>
@@ -369,17 +341,11 @@ const ChatList = () => {
                             </Comment>
                           </Comment.Group>
                         </List.Item>
-                        {loading && hasMore && (
-                          <div className='demo-loading-container'>
-                            <Spin />
-                          </div>
-                        )}
                       </List>
                       <Divider />
                     </div>
                   );
                 })}
-              </InfiniteScroll>
             </div>
           </>
         </div>
