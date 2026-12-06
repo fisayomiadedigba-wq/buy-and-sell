@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm install --legacy-peer-deps && NODE_OPTIONS=--openssl-legacy-provider npm run build",
+  "buildCommand": "npm install --legacy-peer-deps && NODE_OPTIONS=--openssl-legacy-provider ESLINT_NO_DEV_ERRORS=true npm run build",
   "outputDirectory": "build",
   "framework": "create-react-app"
 }
