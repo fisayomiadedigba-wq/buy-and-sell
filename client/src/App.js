@@ -16,7 +16,6 @@ import Login from './auth/Login';
 import Register from './auth/Register';
 import Home from './components/Home';
 import UserDashboard from './user/UserDashboard';
-import BusinessInfo from './user/BusinessInfo';
 import AdminDashboard from './admin/AdminDashboard';
 import AddCategory from './admin/AddCategory';
 import AddLocation from './admin/AddLocation';
@@ -77,7 +76,6 @@ function App() {
         />
         <PrivateRoute exact path='/messages' component={ChatList} />
         <PrivateRoute exact path='/user/message/:chatId' component={Chat} />
-        <PrivateRoute exact path='/user/business' component={BusinessInfo} />
         <PrivateRoute exact path='/user/follow-list' component={FollowList} />
         <PrivateRoute exact path='/user/favourites' component={Favourites} />
         <PrivateRoute exact path='/become-seller' component={BecomeSeller} />
